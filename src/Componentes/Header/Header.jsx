@@ -1,47 +1,33 @@
 import React from 'react'
 import {BoxCard} from "../Default/Box/BoxCard.jsx";
+import Menu from "../Menu/Menu.jsx";
 import {TypographyCard} from "../Default/Typography/TypographyCard.jsx"
-import IconButton from '@mui/material/IconButton';
-import MenuOutlinedIcon from '@mui/icons-material/MenuOutlined';
+
 import backgroundImage from "../../assets/img/full.webp";
-import logo from "../../assets/img/logoBranco.png";
+
 
 export const Header = () => {
     return (
         <>
 
-            <BoxCard component='section' sx={{
-                minHeight: '30vh',
+            <BoxCard component='div' sx={{
+                minHeight: {xs: '30vh', sm: '50vh', md: '70vh', lg: '80vh'},
+                width: '100vw',
                 background: 'black',
                 backgroundImage: `url(${backgroundImage})`,
-                backgroundPosition: '10rem',
+                backgroundPosition: {xs: '10rem', md: '15rem', lg: '20rem'},
                 backgroundSize: 'cover',
                 backgroundRepeat: 'no-repeat',
                 borderTopLeftRadius: '1.5rem',
                 borderBottomLeftRadius: '1.5rem',
-                ml: '1rem',
+
                 mt: '1rem'
             }}>
-                <BoxCard component='section' sx={{
-                    minHeight: '5vh',
-                    display: 'flex',
-                    flexDirection: 'row',
-                    justifyContent: 'space-between'
-                }}>
-                    <IconButton>
-                        <MenuOutlinedIcon sx={{p: '0.5rem', color: 'white'}}/>
-                    </IconButton>
 
-                    <BoxCard component="img"
-                             src={logo}
-                             alt="Logo"
-                             sx={{mb:'1rem',height: '2.5rem', width: 'auto', alignSelf: 'center'}}/>
 
-                    <div>
+                <Menu/>
 
-                    </div>
 
-                </BoxCard>
             </BoxCard>
 
         </>
