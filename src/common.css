@@ -1,0 +1,23 @@
+body {
+    background-color: #252525;
+
+}
+
+:root {
+    --color-primary: #252525;
+    --color-text: #ededed;
+    --color-tertiary: #767676;
+    --color-quaternary: #373737;
+    --font-8px: 0.5em;
+    --font-10px: 0.625em;
+    --font-13px: 0.8125em;
+    --font-14px: 0.875em;
+    --font-15px: 0.9375em;
+    --font-16px: 1em;
+    --font-18px: 1.125em;
+    --font-20px: 1.25em;
+    --font-24px: 1.5em;
+    --font-25px: 1.5625em;
+    --font-36px: 2.25em;
+}
+
