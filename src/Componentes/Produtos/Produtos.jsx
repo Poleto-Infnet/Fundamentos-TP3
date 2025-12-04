@@ -1,88 +1,52 @@
-import React from 'react'
-import {Grid} from '../Grid/Grid.jsx';
-import Slide from '@mui/material/Slide';
+import React, {useEffect, useState} from 'react'
+import { Grid } from '../Grid/Grid.jsx'
 import Retificador from '../../assets/img/Retificador.png'
-import Styles from "./produtos.module.scss";
+import Styles from './produtos.module.scss'
+import Assistente from "../../assets/img/assistente.jpg";
+import Eletroposto from "../../assets/img/carro.jpg";
+import Lora from "../../assets/img/redelora.jpg";
 
 const Produtos = () => {
-    const produtos = [
-        {
-            id: 'retificador-1',
-            imageURL: Retificador,
-            title: 'Retificador de Baixa Voltagem',
-            description: 'Retificador de baixa voltagem para iluminaÇõÇœo pÇ§blica, garantindo uma tensÇœo estÇ­vel.'
-        },
-        {
-            id: 'retificador-2',
-            imageURL: Retificador,
-            title: 'Retificador de Baixa Voltagem',
-            description: 'Retificador de baixa voltagem para iluminaÇõÇœo pÇ§blica, garantindo uma tensÇœo estÇ­vel.'
-        },
-        {
-            id: 'retificador-3',
-            imageURL: Retificador,
-            title: 'Retificador de Baixa Voltagem',
-            description: 'Retificador de baixa voltagem para iluminaÇõÇœo pÇ§blica, garantindo uma tensÇœo estÇ­vel.'
-        },
-        {
-            id: 'retificador-4',
-            imageURL: Retificador,
-            title: 'Retificador de Baixa Voltagem',
-            description: 'Retificador de baixa voltagem para iluminaÇõÇœo pÇ§blica, garantindo uma tensÇœo estÇ­vel.'
-        }
-    ];
+    const [isLoading, setLoading] = useState(true);
+    const [produtos, setProdutos] = useState([]);
+    const [message, setMessage] = useState(null);
 
-    const [visiveis, setVisiveis] = React.useState(() => produtos.map(() => false));
-    const itemRefs = React.useRef([]);
+    useEffect(() => {
+        const imageMap = {
+            "assistente-1": Assistente,
+            "eletroposto-2": Eletroposto,
+            "retificador-1": Retificador,
+            "Rede-Lora": Lora,
+        };
 
-    React.useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const index = Number(entry.target.dataset.index);
-                        setVisiveis((prev) => prev.map((v, i) => (i === index ? true : v)));
-                        observer.unobserve(entry.target); // anima apenas uma vez por item
-                    }
-                });
-            },
-            {threshold: 0.8}
-        );
+        fetch("/api/api.json")
+            .then((response) => response.json())
+            .then((data) => {
+                const produtosComImagem = data.map((produto) => ({
+                    ...produto,
+                    imageURL: imageMap[produto.id] ?? produto.imageURL,
+                }));
+                setProdutos(produtosComImagem);
+            })
+            .catch((error) => setMessage(`Erro: ${error.message}`))
+            .finally(() => setLoading(false));
+    }, []);
 
-        itemRefs.current.forEach((el) => {
-            if (el) observer.observe(el);
-        });
-
-        return () => observer.disconnect();
-    }, [produtos.length]);
 
     return (
-        <div >
+        <div>
             <div className={Styles.row}>
-                {produtos.map((produto, index) => (
+                {produtos.map((produto) => (
                     <div
                         key={produto.id}
-                        ref={(el) => {
-                            itemRefs.current[index] = el;
-                        }}
-                        data-index={index}
-                        className='col-sx-12 col-lg-5 col-xl-4  '
+                        className="col col-sx-12 col-md-5 col-lg-3 col-xl-4"
                     >
-                        <Slide
-                            timeout={1500}
-                            direction="up"
-                            in={visiveis[index]}
-                            mountOnEnter
-                            unmountOnExit
-                        >
-                            <div >
-                                <Grid {...produto} />
-                            </div>
-                        </Slide>
+                        <Grid {...produto} />
                     </div>
                 ))}
             </div>
         </div>
     )
 }
+
 export default Produtos

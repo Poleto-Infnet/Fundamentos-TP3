@@ -1,84 +1,140 @@
-import React from 'react'
-import {BoxCard} from "../Default/Box/BoxCard.jsx";
-import IconButton from '@mui/material/IconButton';
-import MenuOutlinedIcon from '@mui/icons-material/MenuOutlined';
-import logo from "../../assets/img/logoBranco.png";
-
+import * as React from 'react';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Menu from '@mui/material/Menu';
+import MenuIcon from '@mui/icons-material/Menu';
+import Container from '@mui/material/Container';
+import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem';
+import AdbIcon from '@mui/icons-material/Adb';
+import LOGO from '../../assets/img/logoBranco.png'
+
+const pages = ['Produtos', 'Sobre', 'Contato'];
 
 
-const Menu = () => {
+function ResponsiveAppBar() {
+    const [anchorElNav, setAnchorElNav] = React.useState(null);
+    const [anchorElUser, setAnchorElUser] = React.useState(null);
+
+    const handleOpenNavMenu = (event) => {
+        setAnchorElNav(event.currentTarget);
+    };
+    const handleOpenUserMenu = (event) => {
+        setAnchorElUser(event.currentTarget);
+    };
+
+    const handleCloseNavMenu = () => {
+        setAnchorElNav(null);
+    };
+
+    const handleCloseUserMenu = () => {
+        setAnchorElUser(null);
+    };
+
     return (
-        <BoxCard component='div' sx={{
-            minHeight: '5vh',
-            display: 'flex',
-            flexDirection: 'row',
-            justifyContent: {xs:'space-between', md: 'start'},
-            alignItems: 'start'
-
-
+        <AppBar position="fixed" sx={{
+            backgroundColor: 'rgba(37,37,37)',
         }}>
-            <IconButton>
-                <MenuOutlinedIcon sx={{
-                    p: '0.5rem',
-                    color: 'white',
-                    display: {xs: 'block', md: 'none'},
-                }}/>
-            </IconButton>
+            <Container maxWidth="xl">
+                <Toolbar disableGutters>
 
-            <BoxCard component="img"
-                     src={logo}
-                     alt="Logo"
-                     sx={{
-                         mb: '1rem',
-                         mr: '35%',
-                         height: {xs: '2.5rem', sm: '3rem', md: '3.5', lg: '4rem',xl: '5rem'},
-                         width: 'auto',
-                         alignSelf: 'center',
-                     }}/>
+                    <Box
+                        component="img"
+                        src={LOGO}
+                        alt="logo"
+                        sx={{
+                            maxWidth: {xs: '10rem', md: '10rem'},
+                            mr: 2,
+                            display: {xs: 'none', md: 'flex'},
+                            flexGrow: 1,
+                        }}
+                    />
 
-            <BoxCard component="div" sx={{
 
-                flexGrow: 1,
-                maxWidth: '100%',
-                height: {md: '6vh', lg: '8vh'},
-                backgroundColor: '#252525',
-                display: {xs: 'none', md: 'flex'},
-                flexDirection: 'row',
-                justifyContent: {xs: 'space-between', md: 'start'},
-                borderBottomLeftRadius: '1rem',
-            }}>
+                    <Box sx={{flexGrow: 1, display: {xs: 'flex', md: 'none'}}}>
+                        <IconButton
+                            size="large"
+                            aria-label="account of current user"
+                            aria-controls="menu-appbar"
+                            aria-haspopup="true"
+                            onClick={handleOpenNavMenu}
+                            color="inherit"
+                        >
+                            <MenuIcon/>
+                        </IconButton>
+                        <Menu
+                            id="menu-appbar"
+                            anchorEl={anchorElNav}
+                            anchorOrigin={{
+                                vertical: 'bottom',
+                                horizontal: 'left',
+                            }}
+                            keepMounted
+                            transformOrigin={{
+                                vertical: 'top',
+                                horizontal: 'left',
+                            }}
+                            open={Boolean(anchorElNav)}
+                            onClose={handleCloseNavMenu}
+                            sx={{display: {xs: 'block', md: 'none'}}}
+                        >
+                            {pages.map((page) => (
+                                <MenuItem key={page} onClick={handleCloseNavMenu}>
+                                    <Typography sx={{textAlign: 'center'}}>{page}</Typography>
+                                </MenuItem>
+                            ))}
+                        </Menu>
+                    </Box>
 
-                <Toolbar sx={{mx: 'auto', alignSelf: 'center', gap: {md:'0.5rem', xl:'2rem'},}}>
+                    <Box
+                        component="img"
+                        src={LOGO}
+                        alt="logo"
+                        sx={{
+                            maxWidth: {xs: '10rem', md: '10rem'},
+                            mr: 2,
+                            display: {xs: 'flex', md: 'none'},
+                            flexGrow: 1,
+                        }}
+                    />
+                    <Box sx={{flexGrow: 1, display: {xs: 'none', md: 'flex'}, justifyContent: 'end'}}>
+                        {pages.map((page) => (
+                            <Button
+                                key={page}
+                                onClick={handleCloseNavMenu}
+                                sx={{my: 2, color: 'white', display: 'block'}}
+                            >
+                                {page}
+                            </Button>
+                        ))}
+                    </Box>
+                    <Box sx={{flexGrow: 0}}>
 
-                    <IconButton sx={{fontSize: {md:'1rem', lg:'1.5rem', xl:'2rem'}, color: "white", display: 'flex', flexDirection: "column "}}>
-
-                        <p>HOME</p>
-                    </IconButton>
-
-                    <IconButton sx={{fontSize: {md:'1rem', lg:'1.5rem', xl:'2rem'},color: "white", display: 'flex', flexDirection: "column "}}>
-
-                        <p>SOBRE</p>
-                    </IconButton>
-
-                    <IconButton sx={{fontSize: {md:'1rem', lg:'1.5rem', xl:'2rem'},color: "white", display: 'flex', flexDirection: "column "}}>
-
-                        <p>PRODUTOS</p>
-
-                    </IconButton>
-
-                    <IconButton sx={{fontSize: {md:'1rem', lg:'1.5rem', xl:'2rem'},color: "white", display: 'flex', flexDirection: "column "}}>
-
-                        <p>CONTATOS</p>
-
-                    </IconButton>
+                        <Menu
+                            sx={{mt: '45px'}}
+                            id="menu-appbar"
+                            anchorEl={anchorElUser}
+                            anchorOrigin={{
+                                vertical: 'top',
+                                horizontal: 'right',
+                            }}
+                            keepMounted
+                            transformOrigin={{
+                                vertical: 'top',
+                                horizontal: 'right',
+                            }}
+                            open={Boolean(anchorElUser)}
+                            onClose={handleCloseUserMenu}
+                        >
+                        </Menu>
+                    </Box>
                 </Toolbar>
-
-
-            </BoxCard>
-
-
-        </BoxCard>
-    )
+            </Container>
+        </AppBar>
+    );
 }
-export default Menu
+
+export default ResponsiveAppBar;

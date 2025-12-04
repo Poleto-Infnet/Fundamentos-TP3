@@ -1,11 +1,12 @@
 import React from 'react'
 import {BoxCard} from "../Default/Box/BoxCard.jsx";
 import Menu from "../Menu/Menu.jsx";
+import Banner from "../../Componentes/Banner/Banner.jsx";
 import {TypographyCard} from "../Default/Typography/TypographyCard.jsx"
 import Slide from '@mui/material/Slide';
 import Styles from "./Header.module.scss"
 
-import backgroundImage from "../../assets/img/full.webp";
+import backgroundImage from "../../assets/img/Retificador.png";
 
 
 export const Header = () => {
@@ -13,32 +14,17 @@ export const Header = () => {
         <>
 
             <BoxCard component='div' sx={{
-                minHeight: {xs: '40vh', sm: '50vh', md: '70vh', lg: '80vh'},
+                minHeight: {xs: '5vh', sm: '5vh', md: '70vh', lg: '80vh'},
                 width: '100vw',
-                background: 'black',
-                backgroundImage: `url(${backgroundImage})`,
-                backgroundPosition: {xs: '10rem', md: '15rem', lg: '20rem'},
-                backgroundSize: 'cover',
-                backgroundRepeat: 'no-repeat',
-                borderTopLeftRadius: '1.5rem',
-                borderBottomLeftRadius: '1.5rem',
                 display: 'flex',
                 justifyContent: 'space-between',
                 flexDirection: 'column',
 
-                mt: '1rem'
-            }}>
+                         }}>
 
 
                 <Menu/>
-                <div className={Styles.texto}>
-                    <div>
-                        <h1>SOLUÇÕES AVANÇADAS</h1>
-                    </div>
-                    <div>
-                        <p>Em eletrônica de potência e sistemas de energia para a industria moderna</p>
-                    </div>
-                </div>
+                <Banner/>
 
 
             </BoxCard>

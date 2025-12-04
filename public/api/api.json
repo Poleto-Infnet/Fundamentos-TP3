@@ -1,0 +1,26 @@
+[
+  {
+    "id": "assistente-1",
+    "imageURL": "../../assets/img/assistente.jpg",
+    "title": "Nidavellir Revoluciona com Assistente Inteligente",
+    "description": "A Nidavellir apresenta seu assistente inteligente inovador, projetado para otimizar operações e oferecer suporte avançado aos usuários."
+  },
+  {
+    "id": "eletroposto-2",
+    "imageURL": "../../assets/img/carro.jpg",
+    "title": "Nidavellir Lança Eletroposto",
+    "description": "Nidavellir anuncia seu novo eletroposto, ampliando a infraestrutura para veículos elétricos com tecnologia moderna e sustentável."
+  },
+  {
+    "id": "retificador-1",
+    "imageURL": "../../assets/img/Retificador.png",
+    "title": "Retificador de Baixa Voltagem",
+    "description": "Retificador de baixa voltagem que otimiza a iluminação pública, garantindo fornecimento estável de energia, maior eficiência e redução de falhas nos sistemas de iluminação."
+  },
+  {
+    "id": "Rede-Lora",
+    "imageURL": "../../assets/img/redelora.jpg",
+    "title": "Rede LoRa para Cidades Inteligentes",
+    "description": "Rede LoRa de longo alcance e baixo consumo, ideal para conectar sensores e dispositivos da cidade inteligente, permitindo monitoramento remoto eficiente e comunicação estável mesmo em grandes distâncias."
+  }
+]

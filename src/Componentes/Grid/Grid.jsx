@@ -12,23 +12,23 @@ export const Grid = ({
 
                      }) => {
 
-    console.log(`url(${imageURL})`)
+
     return (
         <>
 
-            <BoxCard className={Styles.grid}
+            <BoxCard
                 component='figure'
                  sx={{
 
-                    mt: '6rem',
-                    height: '40vh',
-                    display: 'relative',
 
+                    height: '40vh',
+                    display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     alignItems: 'start',
                     backgroundImage: `url(${imageURL})`,
-                    backgroundSize: 'cover'
+                    backgroundSize: 'cover',
+                     borderRadius: '10px',
                 }}
             >
                 <BoxCard component='section' sx={{
@@ -44,7 +44,7 @@ export const Grid = ({
                         sx={{
                             fontFamily: 'titulo, sans-serif',
                             letterSpacing: '0.125rem',
-                            fontSize: '2rem',
+                            fontSize: { xs: '2rem', sm: '1.5rem', md: '1.2rem', lg: '1.6rem', xl: '2rem' },
                             color: 'white',
                         }}
 
@@ -64,7 +64,7 @@ export const Grid = ({
                         sx={{
                             fontFamily: 'texto, sans-serif',
                             letterSpacing: '0.125rem',
-                            fontSize: '1rem',
+                            fontSize: { xs: '1rem', sm: '1rem', md: '0.8rem', lg: '1.2rem', xl: '2rem' },
                             color: 'white',
                         }}>
                         {description}
