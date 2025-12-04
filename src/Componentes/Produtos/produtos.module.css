@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  max-width: 100%;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  margin: 0 2rem;
+  gap: 1rem;
+}
+
+/*# sourceMappingURL=produtos.module.css.map */

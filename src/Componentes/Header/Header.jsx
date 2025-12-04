@@ -43,7 +43,9 @@ export const Header = () => {
 
             </BoxCard>
             <div className={Styles.entryText}>
-                <BoxCard  component='section' sx={{ boxShadow: 15, mx:'1rem',mt:'6rem', border: 'white'}}>
+
+
+                <BoxCard  component='section' sx={{ boxShadow: 15, mx:'1rem',mt:'6rem',mb:'6rem', border: 'white'}}>
 
                     <Slide timeout={1500} direction="left" in={true} mountOnEnter unmountOnExit>
                         <p>Especializada no desenvolvimento de tecnologias
