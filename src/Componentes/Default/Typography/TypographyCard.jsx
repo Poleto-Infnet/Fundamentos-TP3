@@ -19,3 +19,5 @@ export const TypographyCard = (
         </Typography>
     )
 }
+
+export default TypographyCard

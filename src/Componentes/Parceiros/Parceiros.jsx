@@ -1,53 +1,89 @@
 import React from 'react'
-import Stack from '@mui/material/Stack';
-import LOGO from "../../assets/img/logoBranco.png";
+import Grid from '@mui/material/Grid';
 import Box from "@mui/material/Box";
+import Incubadora from "../../assets/img/incubadora.png";
+import CRC from "../../assets/img/crc.png";
+import Inac from "../../assets/img/inac.png";
+import prefeitura from "../../assets/img/prefeitura.png";
+import Styles from './Parceiros.module.scss';
+import TypographyCard from '../Default/Typography/TypographyCard.jsx'
+
 
 export const Parceiros = () => {
 
     const logos = [
         {
-            alt: "ICTIM",
-            imageURL: LOGO
+            alt: "Computadores para Inclusão",
+            imageURL: CRC
         },
         {
-            alt: "ICTIM",
-            imageURL: LOGO
+            alt: "Insituto Nova Agora de Cidadania",
+            imageURL: Inac
         },
         {
-            alt: "ICTIM",
-            imageURL: LOGO
+            alt: "Incubadora de Robótica",
+            imageURL: Incubadora
         },
         {
-            alt: "ICTIM",
-            imageURL: LOGO
+            alt: "Prefeitura de Marica",
+            imageURL: prefeitura
         }
     ];
 
     return (
-        <div>
-            <Stack direction="row" spacing={2}>
+        <>
+            <div className={Styles.logos}>
+                <TypographyCard
+                    variant='h2'
+                    component='h2'
+                    sx={{
+                        textAlign: 'center',
+                        my:'4rem',
+                        fontFamily: 'titulo, sans-serif',
+                        color: 'white',
+                        letterSpacing: '0.250rem',
+                        fontSize: '5rem',
+                    }}>
+                    Parceiros
+                </TypographyCard>
 
-                {logos.map((logo, index) => (
-                    <div
-                        key={`${logo.alt}-${index}`}
-                    >
+                <Grid
+                    container
+                    spacing={5}
+                    sx={{
+                        maxWidth: '800px',
+                       display: 'flex',
+                        justifyContent: 'space-around',
 
-                        <Box
-                            component="img"
-                            src={logo.imageURL}
-                            alt={logo.alt}
+                    }}
+                >
+                    {logos.map((logo, index) => (
+                        <Grid
+                            item
+                            xs={6}
+
+                            key={`${logo.alt}-${index}`}
                             sx={{
-                                maxWidth: {xs: '5rem', md: '5rem'},
-                                mr: 2,
-                                display: {xs: 'flex', md: 'none'},
-                                flexGrow: 1,
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                mb:'2rem'
                             }}
-                        />
-                    </div>
-                ))}
-
-            </Stack>
-        </div>
+                        >
+                            <Box
+                                component="img"
+                                src={logo.imageURL}
+                                alt={logo.alt}
+                                sx={{
+                                    maxWidth: { xs: '120px', sm: '150px', md: '180px' },
+                                    width: '100%',
+                                    height: 'auto',
+                                }}
+                            />
+                        </Grid>
+                    ))}
+                </Grid>
+            </div>
+        </>
     )
 }

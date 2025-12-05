@@ -33,7 +33,7 @@ export const Grid = ({
             >
                 <BoxCard component='section' sx={{
                     boxShadow: 15,
-                    mt: '1rem',
+                    
 
                     border: 'white',
                     backgroundColor: 'rgba(0,0,0,0.8)'
