@@ -1,5 +1,4 @@
 import React from 'react'
-import Grid from '@mui/material/Grid';
 import Box from "@mui/material/Box";
 import Incubadora from "../../assets/img/incubadora.png";
 import CRC from "../../assets/img/crc.png";
@@ -47,27 +46,24 @@ export const Parceiros = () => {
                     Parceiros
                 </TypographyCard>
 
-                <Grid
-                    container
-                    spacing={5}
+                <Box
                     sx={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(2, 1fr)',
+                        gridTemplateRows: 'repeat(2, 1fr)',
+                        gap: 5,
                         maxWidth: '800px',
-                       display: 'flex',
-                        justifyContent: 'space-around',
-
+                        margin: '0 auto',
+                        padding: '2rem',
                     }}
                 >
                     {logos.map((logo, index) => (
-                        <Grid
-                            item
-                            xs={6}
-
+                        <Box
                             key={`${logo.alt}-${index}`}
                             sx={{
                                 display: 'flex',
                                 justifyContent: 'center',
                                 alignItems: 'center',
-                                mb:'2rem'
                             }}
                         >
                             <Box
@@ -80,9 +76,9 @@ export const Parceiros = () => {
                                     height: 'auto',
                                 }}
                             />
-                        </Grid>
+                        </Box>
                     ))}
-                </Grid>
+                </Box>
             </div>
         </>
     )
